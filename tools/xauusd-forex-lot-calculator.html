@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="position.doctitle">XAU/USD and Forex Position Size Calculator: TradeCalc Open</title>
+  <meta name="description" content="Free position size calculator for gold, forex pairs, indices, crypto and oil. Convert balance, risk percent and stop-loss distance into standard, mini and micro lots." data-i18n-content="position.metaDesc">
+  <meta name="theme-color" content="#060a14">
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I calculate position size in lots from risk percentage?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Multiply balance by risk percent and divide by the product of stop-loss distance and pip value per lot. For a 10,000 USD account at 1% risk, a 25 pip stop and 10 USD pip value: (10,000 x 0.01) / (25 x 10) = 0.40 standard lots."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the pip value for gold (XAUUSD)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "One standard gold lot is 100 oz and gold is quoted with a 0.1 pip size, so one pip is worth 10 USD per standard lot at most brokers. Confirm the contract size in your platform specification because it can differ."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many mini and micro lots is 0.40 standard lots?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "One standard lot is 10 mini lots and 100 micro lots, so 0.40 standard lots is 4 mini lots or 40 micro lots. The calculator shows all three units from the same result."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What risk per trade should I use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most risk plans sit between 0.5% and 2% per trade. The right number depends on your edge and drawdown tolerance, not on a calculator. The risk presets are starting points for your own testing, not advice."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this calculator store my balance?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It can keep your last inputs in browser local storage so the page is ready on your next visit. The data stays on this device; there is no account and no server. Clearing site data removes it."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TradeCalc Open Position Size Calculator",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any modern web browser",
+    "url": "https://tradecalc-open.example/tools/xauusd-forex-lot-calculator.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body data-page="position">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-time">
+        <span><span data-i18n="top.localTime">Local time</span> <strong data-tco-clock>--:--:--</strong></span>
+        <span><span data-i18n="top.utcTime">UTC time</span> <strong data-tco-utc>--:--:-- UTC</strong></span>
+      </div>
+      <div class="sessions">
+        <span class="session-chip" data-session="sydney"><span class="dot"></span><span data-i18n="session.sydney">Sydney</span></span>
+        <span class="session-chip" data-session="tokyo"><span class="dot"></span><span data-i18n="session.tokyo">Tokyo</span></span>
+        <span class="session-chip" data-session="london"><span class="dot"></span><span data-i18n="session.london">London</span></span>
+        <span class="session-chip" data-session="newyork"><span class="dot"></span><span data-i18n="session.newyork">New York</span></span>
+      </div>
+    </div>
+  </div>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="../index.html">TradeCalc<span>Open</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html" data-i18n="nav.home">Home</a>
+        <a href="xauusd-forex-lot-calculator.html" aria-current="page" data-i18n="nav.position">Position Size</a>
+        <a href="crypto-liquidation-calculator.html" data-i18n="nav.liquidation">Liquidation</a>
+        <a href="risk-reward-simulator.html" data-i18n="nav.rr">R:R Simulator</a>
+        <a href="forex-session-clock.html" data-i18n="nav.sessions">Session Clock</a>
+        <a href="../about.html" data-i18n="nav.about">About</a>
+      </nav>
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Ganti bahasa ke Indonesia">ID</button>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="page-head">
+      <h1 data-i18n="position.h1">Position size calculator</h1>
+      <p data-i18n="position.sub">Turn a fixed risk percentage into an exact lot size for gold, forex, indices, crypto and oil. Pip value is editable, so the result can match your broker contract.</p>
+    </div>
+
+    <div class="layout">
+      <div class="main-col">
+        <section class="panel" aria-label="Calculator">
+          <form id="position-form" novalidate>
+            <div class="fields">
+              <div class="field full">
+                <label for="instrument" data-i18n="position.instrument">Instrument</label>
+                <select id="instrument" name="instrument"></select>
+              </div>
+              <div class="field">
+                <label for="balance" data-i18n="position.balance">Account balance</label>
+                <input id="balance" name="balance" type="number" inputmode="decimal" min="0" step="any" value="10000">
+              </div>
+              <div class="field">
+                <label for="currency" data-i18n="position.currency">Account currency</label>
+                <select id="currency" name="currency">
+                  <option value="USD">USD</option>
+                  <option value="IDR">IDR</option>
+                </select>
+              </div>
+              <div class="field" id="rate-field" hidden>
+                <label for="usd-idr" data-i18n="position.exchangeRate">USD/IDR rate</label>
+                <input id="usd-idr" name="rate" type="number" inputmode="decimal" min="0" step="any" value="16000">
+                <p class="hint" data-i18n="position.exchangeRateHint">Editable. Used to convert pip value from USD to IDR.</p>
+              </div>
+              <div class="field">
+                <label for="risk-pct" data-i18n="position.riskPct">Risk per trade (%)</label>
+                <input id="risk-pct" name="risk" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="1">
+              </div>
+              <div class="field">
+                <label for="sl-pips" data-i18n="position.slPips">Stop loss (pips or points)</label>
+                <input id="sl-pips" name="sl" type="number" inputmode="decimal" min="0" step="any" value="25">
+              </div>
+              <div class="field">
+                <label for="pip-value" data-i18n="position.pipValue">Pip value per standard lot</label>
+                <input id="pip-value" name="pip" type="number" inputmode="decimal" min="0" step="any" value="10">
+                <p class="hint" data-i18n="position.pipValueHint">In USD. Pre-filled from the selected instrument; replace it if your broker contract differs. When IDR is selected, it is converted automatically using the rate above.</p>
+              </div>
+            </div>
+            <div class="presets" role="group" aria-label="Quick presets" data-i18n-aria="common.presets">
+              <button class="preset" type="button" data-preset="balance" data-value="5000">5,000</button>
+              <button class="preset" type="button" data-preset="balance" data-value="10000">10,000</button>
+              <button class="preset" type="button" data-preset="balance" data-value="50000">50,000</button>
+              <button class="preset" type="button" data-preset="risk-pct" data-value="0.5">0.5%</button>
+              <button class="preset" type="button" data-preset="risk-pct" data-value="1">1%</button>
+              <button class="preset" type="button" data-preset="risk-pct" data-value="2">2%</button>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" type="submit" data-i18n="common.calculate">Calculate</button>
+              <button class="btn btn-ghost" type="button" id="position-reset" data-i18n="common.reset">Reset</button>
+            </div>
+          </form>
+
+          <div class="results" aria-live="polite">
+            <div class="result-hero">
+              <span class="label" data-i18n="position.standardLots">Standard lots</span>
+              <span class="value"><span id="out-lots">0.40</span><span class="unit" data-i18n="position.historyLots">lots</span></span>
+            </div>
+            <div class="result-grid">
+              <div class="metric">
+                <span class="label" data-i18n="position.miniLots">Mini lots</span>
+                <span class="value" id="out-mini">4.00</span>
+              </div>
+              <div class="metric">
+                <span class="label" data-i18n="position.microLots">Micro lots</span>
+                <span class="value" id="out-micro">40.0</span>
+              </div>
+              <div class="metric">
+                <span class="label" data-i18n="position.riskAmount">Amount at risk</span>
+                <span class="value" id="out-risk">100.00</span>
+              </div>
+              <div class="metric">
+                <span class="label" data-i18n="position.pipValueResult">Value per pip</span>
+                <span class="value" id="out-pip">4.00</span>
+              </div>
+            </div>
+          </div>
+          <p id="position-status" class="status-msg" role="status"></p>
+          <div class="copy-row">
+            <button class="btn btn-ghost" type="button" id="position-copy" data-i18n="common.copy">Copy summary</button>
+            <button class="btn btn-ghost" type="button" id="position-share" data-i18n="common.share">Copy share link</button>
+            <span class="status-msg" id="position-copy-status" role="status"></span>
+            <span class="status-msg" id="position-share-status" role="status"></span>
+          </div>
+
+          <div class="history">
+            <h2 data-i18n="position.history">Recent calculations</h2>
+            <ul id="history-list"></ul>
+            <p class="empty-note" id="history-empty" data-i18n="position.historyEmpty">Nothing saved yet. Calculations you run stay in this browser only, newest first, maximum 5.</p>
+          </div>
+        </section>
+
+        <div class="ad-slot ad-banner">
+          <span class="ad-label" data-i18n="ad.label">Advertisement</span>
+          <div class="ad-box" aria-hidden="true"></div>
+        </div>
+
+        <article class="article">
+          <h2 data-i18n="position.articleTitle">How position sizing protects your account</h2>
+          <h3 data-i18n="position.a1h">The formula, and where each number comes from</h3>
+          <p data-i18n="position.a1p1">Position sizing answers one question before every trade: how many lots can I trade so that hitting the stop loss costs a known, survivable amount? The formula is short, but every input in it has to come from a decision you made in advance. Your risk percentage is policy, chosen once, when you are calm. Your stop-loss distance is technical, read from the chart at the level where the trade idea is wrong. Your pip value is mechanical, a property of the instrument and your broker contract.</p>
+          <div class="formula">
+            <span class="formula-label" data-i18n="position.formulaLabel">Formula</span>
+            <code>Standard lots = (Balance × Risk% / 100) / (Stop-loss pips × Pip value per lot)</code>
+          </div>
+          <p data-i18n="position.a1p2">Take a 10,000 USD account risking 1% per trade. That is 100 USD of risk. Gold runs 25 pips between entry and stop, and one standard XAUUSD lot is worth 10 USD per pip. The size is 100 divided by 25 times 10, which is 0.40 standard lots: 4 mini lots, 40 micro lots, 4 USD per pip. The same three inputs on a 5,000 account at 2% risk produce the same 100 USD and the same 0.40 lots. Risk defines the size; balance and stop distance only reshape it.</p>
+          <p data-i18n="position.a1p3">Work through the formula once by hand and the calculator stops being a black box. Change one input at a time and watch the response: doubling the stop distance halves the size, halving the risk percentage halves the size, and doubling the balance doubles it. The lot number is never a target, it is the output of the three numbers you chose.</p>
+          <h3 data-i18n="position.a2h">Pip values are not universal</h3>
+          <p data-i18n="position.a2p1">A pip is worth 10 USD per standard lot only for pairs quoted against the dollar with a 0.0001 pip size, like EURUSD and GBPUSD. For yen pairs the pip is 0.01 and its dollar value floats with the rate, about 6.7 USD at 150. For indices and crypto the "pip" is really a point, and its value depends entirely on the broker contract size. That is why the instrument list ships with typical values and the pip value field stays editable.</p>
+          <p data-i18n="position.a2p2">Check one trade against your broker specification and correct the pre-filled number if it differs. A pip value 20% too small produces a position 20% too large, which means 20% more risk than you approved. On metals, indices and crypto the error is usually larger than on majors, because contract sizes vary most there. Two minutes of checking beats a surprise of dozens of dollars per pip.</p>
+          <p data-i18n="position.a2p3">Leverage changes the arithmetic too, because it changes the pip value in account currency. On a standard 100,000 unit forex lot one pip is 10 USD, while on a 0.01 lot micro position the same pip is 0.10 USD. The calculator multiplies the pip value by the lot size for you, so you never have to hold two scales in your head. If you trade a cent account or a broker that quotes lots in units rather than standard contracts, enter the pip value for one of those units and read the output in that unit.</p>
+          <h3 data-i18n="position.a3h">Keep the loss small enough to recover from</h3>
+          <p data-i18n="position.a3p1">The amount at risk is what leaves your account if the stop is hit with no slippage. Small and boring is the point. A 1% loss needs a 1.01% gain to recover. A 10% loss needs 11.1%. A 25% loss needs 33.3%, and a 50% loss needs a 100% gain, a full double, just to break even. Losses compound against you faster than gains compound for you.</p>
+          <p data-i18n="position.a3p2">This is also why fixed-percentage risk beats fixed-lot trading. With 1% risk, ten losses in a row leaves you near 90% of your balance, still fully in the game. With three fixed lots, the same streak can end the account. Size every trade from the risk you accepted, recalculate after each deposit or withdrawal, and the recovery percentages above stay theoretical instead of personal.</p>
+          <p data-i18n="position.a3p3">A practical routine takes less than a minute. Before the session opens, write down the risk percentage and the stop level for the setup you are watching. When the entry triggers, open this page, select the instrument, and let the lot size fall out of the three numbers. Place the order with that size, then log the result. Over a month the log shows whether your risk policy is holding; if the lot numbers drift upward when you feel confident, the calculator is the first place to catch it.</p>
+        </article>
+
+        <section class="faq" aria-labelledby="faq-heading">
+          <h2 id="faq-heading" data-i18n="faq.heading">Frequently Asked Questions</h2>
+          <details>
+            <summary data-i18n="position.faqQ1">How do I calculate position size in lots from risk percentage?</summary>
+            <p data-i18n="position.faqA1">Multiply balance by risk percent and divide by the product of stop-loss distance and pip value per lot. For a 10,000 USD account at 1% risk, a 25 pip stop and 10 USD pip value: (10,000 x 0.01) / (25 x 10) = 0.40 standard lots.</p>
+          </details>
+          <details>
+            <summary data-i18n="position.faqQ2">What is the pip value for gold (XAUUSD)?</summary>
+            <p data-i18n="position.faqA2">One standard gold lot is 100 oz and gold is quoted with a 0.1 pip size, so one pip is worth 10 USD per standard lot at most brokers. Confirm the contract size in your platform specification because it can differ.</p>
+          </details>
+          <details>
+            <summary data-i18n="position.faqQ3">How many mini and micro lots is 0.40 standard lots?</summary>
+            <p data-i18n="position.faqA3">One standard lot is 10 mini lots and 100 micro lots, so 0.40 standard lots is 4 mini lots or 40 micro lots. The calculator shows all three units from the same result.</p>
+          </details>
+          <details>
+            <summary data-i18n="position.faqQ4">What risk per trade should I use?</summary>
+            <p data-i18n="position.faqA4">Most risk plans sit between 0.5% and 2% per trade. The right number depends on your edge and drawdown tolerance, not on a calculator. The risk presets are starting points for your own testing, not advice.</p>
+          </details>
+          <details>
+            <summary data-i18n="position.faqQ5">Does this calculator store my balance?</summary>
+            <p data-i18n="position.faqA5">It can keep your last inputs in browser local storage so the page is ready on your next visit. The data stays on this device; there is no account and no server. Clearing site data removes it.</p>
+          </details>
+        </section>
+      </div>
+
+      <aside class="side">
+        <div class="side-panel">
+          <h2 data-i18n="position.drawdownTitle">Drawdown recovery</h2>
+          <p data-i18n="position.drawdownDesc">How much gain it takes to get back to break-even after a loss.</p>
+          <div class="dd-field">
+            <label for="dd-loss" data-i18n="position.drawdownLoss">Loss (%)</label>
+            <input id="dd-loss" type="number" inputmode="decimal" min="0" max="99" step="1" value="20">
+          </div>
+          <div class="dd-result">
+            <span class="label" data-i18n="position.drawdownGain">Required gain</span>
+            <span class="value" id="dd-gain">25.0%</span>
+          </div>
+        </div>
+        <div class="side-panel">
+          <h2 data-i18n="home.toolsTitle">The calculators</h2>
+          <ul class="tool-links">
+            <li><a href="crypto-liquidation-calculator.html"><span data-i18n="home.t2name">Crypto liquidation calculator</span><span aria-hidden="true">-&gt;</span></a></li>
+            <li><a href="risk-reward-simulator.html"><span data-i18n="home.t3name">Risk-to-reward simulator</span><span aria-hidden="true">-&gt;</span></a></li>
+            <li><a href="forex-session-clock.html"><span data-i18n="home.t4name">Market session clock</span><span aria-hidden="true">-&gt;</span></a></li>
+          </ul>
+        </div>
+        <div class="ad-slot ad-side">
+          <span class="ad-label" data-i18n="ad.label">Advertisement</span>
+          <div class="ad-box" aria-hidden="true"></div>
+        </div>
+        <div class="side-panel donate-panel">
+          <h2 data-i18n="donate.title">Keep TradeCalc Open free</h2>
+          <p data-i18n="donate.desc">Every calculator runs on your device and costs nothing. If it saves you from one badly sized trade, a small tip keeps the project alive.</p>
+          <a class="btn btn-primary" href="https://sociabuzz.com/afliandraa/tribe" target="_blank" rel="noopener" data-i18n="donate.btn">Donate via Sociabuzz</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <span class="footer-brand">TradeCalc Open</span>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="../index.html" data-i18n="footer.home">Home</a>
+          <a href="../legal/privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a>
+          <a href="../legal/terms-of-service.html" data-i18n="footer.terms">Terms of Service</a>
+          <a href="../legal/risk-disclaimer.html" data-i18n="footer.disclaimer">Risk Disclaimer</a>
+          <a class="donate-link" href="https://sociabuzz.com/afliandraa/tribe" target="_blank" rel="noopener" data-i18n="footer.donate">Support this project</a>
+        </nav>
+      </div>
+      <p class="footer-note" data-i18n="footer.note">Open source, 100% client-side. No account, no server, no tracking of your inputs.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/state-manager.js"></script>
+  <script src="../assets/js/core-math.js"></script>
+  <script src="../assets/js/sessions-clock.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

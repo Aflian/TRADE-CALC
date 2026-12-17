@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="legal.doctitle.privacy">Privacy Policy: TradeCalc Open</title>
+  <meta name="description" content="Privacy Policy for TradeCalc Open: no accounts, no server, no analytics, no tracking. All data stays in your browser." data-i18n-content="legal.metaDesc.privacy">
+  <meta name="theme-color" content="#060a14">
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body data-page="legal">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-time">
+        <span><span data-i18n="top.localTime">Local time</span> <strong data-tco-clock>--:--:--</strong></span>
+        <span><span data-i18n="top.utcTime">UTC time</span> <strong data-tco-utc>--:--:-- UTC</strong></span>
+      </div>
+      <div class="sessions">
+        <span class="session-chip" data-session="sydney"><span class="dot"></span><span data-i18n="session.sydney">Sydney</span></span>
+        <span class="session-chip" data-session="tokyo"><span class="dot"></span><span data-i18n="session.tokyo">Tokyo</span></span>
+        <span class="session-chip" data-session="london"><span class="dot"></span><span data-i18n="session.london">London</span></span>
+        <span class="session-chip" data-session="newyork"><span class="dot"></span><span data-i18n="session.newyork">New York</span></span>
+      </div>
+    </div>
+  </div>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="../index.html">TradeCalc<span>Open</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html" data-i18n="nav.home">Home</a>
+        <a href="../tools/xauusd-forex-lot-calculator.html" data-i18n="nav.position">Position Size</a>
+        <a href="../tools/crypto-liquidation-calculator.html" data-i18n="nav.liquidation">Liquidation</a>
+        <a href="../tools/risk-reward-simulator.html" data-i18n="nav.rr">R:R Simulator</a>
+        <a href="../tools/forex-session-clock.html" data-i18n="nav.sessions">Session Clock</a>
+        <a href="../about.html" data-i18n="nav.about">About</a>
+      </nav>
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Ganti bahasa ke Indonesia">ID</button>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="page-head">
+      <h1 data-i18n="legal.privacy.h1">Privacy Policy</h1>
+      <p data-i18n="legal.updated">Last updated: 1 January 2026</p>
+    </div>
+    <article class="article">
+      <p data-i18n="legal.privacy.p1">TradeCalc Open is a static website. It runs no server code, keeps no database and issues no accounts. When you use any calculator on this site, the numbers you enter are processed by JavaScript running in your browser and are never sent to us or to anyone else.</p>
+      <p data-i18n="legal.privacy.p2">Your language choice, your calculator preferences and the calculations you choose to keep are written to local storage in your browser under the key tco_v1_state. That data stays on your device. Clearing your browser storage removes it completely, and we have no way to read it.</p>
+      <p data-i18n="legal.privacy.p3">This site sets no analytics cookies of its own. If advertising code is enabled on a page, that advertiser may set its own cookies under its own policy; the ad container is the only place third-party code can run.</p>
+      <p data-i18n="legal.privacy.p4">Share links encode your inputs in the page URL itself. Anyone with the link can read those numbers, so do not paste a share link into a public place if the balance it contains is private.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <span class="footer-brand">TradeCalc Open</span>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="../index.html" data-i18n="footer.home">Home</a>
+          <a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a>
+          <a href="terms-of-service.html" data-i18n="footer.terms">Terms of Service</a>
+          <a href="risk-disclaimer.html" data-i18n="footer.disclaimer">Risk Disclaimer</a>
+          <a class="donate-link" href="https://sociabuzz.com/afliandraa/tribe" target="_blank" rel="noopener" data-i18n="footer.donate">Support this project</a>
+        </nav>
+      </div>
+      <p class="footer-note" data-i18n="footer.note">Open source, 100% client-side. No account, no server, no tracking of your inputs.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/state-manager.js"></script>
+  <script src="../assets/js/sessions-clock.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

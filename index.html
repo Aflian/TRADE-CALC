@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="home.doctitle">TradeCalc Open: free client-side trading risk calculators</title>
+  <meta name="description" content="Four free trading calculators that run entirely in your browser: position size, crypto liquidation, risk-to-reward and market sessions. No account, no server, no tracking." data-i18n-content="home.metaDesc">
+  <meta name="theme-color" content="#060a14">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-time">
+        <span><span data-i18n="top.localTime">Local time</span> <strong data-tco-clock>--:--:--</strong></span>
+        <span><span data-i18n="top.utcTime">UTC time</span> <strong data-tco-utc>--:--:-- UTC</strong></span>
+      </div>
+      <div class="sessions">
+        <span class="session-chip" data-session="sydney"><span class="dot"></span><span data-i18n="session.sydney">Sydney</span></span>
+        <span class="session-chip" data-session="tokyo"><span class="dot"></span><span data-i18n="session.tokyo">Tokyo</span></span>
+        <span class="session-chip" data-session="london"><span class="dot"></span><span data-i18n="session.london">London</span></span>
+        <span class="session-chip" data-session="newyork"><span class="dot"></span><span data-i18n="session.newyork">New York</span></span>
+      </div>
+    </div>
+  </div>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="index.html">TradeCalc<span>Open</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html" aria-current="page" data-i18n="nav.home">Home</a>
+        <a href="tools/xauusd-forex-lot-calculator.html" data-i18n="nav.position">Position Size</a>
+        <a href="tools/crypto-liquidation-calculator.html" data-i18n="nav.liquidation">Liquidation</a>
+        <a href="tools/risk-reward-simulator.html" data-i18n="nav.rr">R:R Simulator</a>
+        <a href="tools/forex-session-clock.html" data-i18n="nav.sessions">Session Clock</a>
+        <a href="about.html" data-i18n="nav.about">About</a>
+      </nav>
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Ganti bahasa ke Indonesia">ID</button>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero">
+      <h1 data-i18n="home.h1">Trading risk calculators that never leave your browser</h1>
+      <p data-i18n="home.sub">Size positions, estimate liquidation prices and check market sessions. Every number is computed on your device, the page works offline once it has loaded, and nothing you type is ever sent anywhere.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="tools/xauusd-forex-lot-calculator.html" data-i18n="home.ctaPosition">Size a position</a>
+        <a class="btn btn-ghost" href="tools/forex-session-clock.html" data-i18n="home.ctaSessions">Check market sessions</a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="tools-heading">
+      <h2 id="tools-heading" data-i18n="home.toolsTitle">The calculators</h2>
+      <p class="section-lead" data-i18n="home.toolsLead">Four tools, one shared calculation engine. Pick the one that matches the decision you are making right now.</p>
+      <ol class="tool-index">
+        <li>
+          <a href="tools/xauusd-forex-lot-calculator.html">
+            <span class="idx" aria-hidden="true">01</span>
+            <div>
+              <h3 data-i18n="home.t1name">Position size calculator</h3>
+              <p data-i18n="home.t1desc">Turn a fixed risk percentage into an exact lot size, with mini and micro breakdowns, editable pip values and a drawdown recovery widget.</p>
+              <span class="tagline" data-i18n="home.t1tag">Gold, forex, indices, crypto and oil</span>
+            </div>
+            <span class="go" aria-hidden="true">-&gt;</span>
+          </a>
+        </li>
+        <li>
+          <a href="tools/crypto-liquidation-calculator.html">
+            <span class="idx" aria-hidden="true">02</span>
+            <div>
+              <h3 data-i18n="home.t2name">Crypto liquidation calculator</h3>
+              <p data-i18n="home.t2desc">Estimate where a leveraged perpetual position is liquidated, how far away that price is, and the return on equity at your target exit.</p>
+              <span class="tagline" data-i18n="home.t2tag">Isolated margin, 1x to 125x</span>
+            </div>
+            <span class="go" aria-hidden="true">-&gt;</span>
+          </a>
+        </li>
+        <li>
+          <a href="tools/risk-reward-simulator.html">
+            <span class="idx" aria-hidden="true">03</span>
+            <div>
+              <h3 data-i18n="home.t3name">Risk-to-reward simulator</h3>
+              <p data-i18n="home.t3desc">Check whether your stop and target distances produce a win rate you can survive, and how the balance compounds over 50 trades.</p>
+              <span class="tagline" data-i18n="home.t3tag">Break-even win rate and 50-trade projection</span>
+            </div>
+            <span class="go" aria-hidden="true">-&gt;</span>
+          </a>
+        </li>
+        <li>
+          <a href="tools/forex-session-clock.html">
+            <span class="idx" aria-hidden="true">04</span>
+            <div>
+              <h3 data-i18n="home.t4name">Market session clock</h3>
+              <p data-i18n="home.t4desc">See which sessions are open right now, when the London and New York overlap happens, and where the ICT killzones fall.</p>
+              <span class="tagline" data-i18n="home.t4tag">Sydney, Tokyo, London, New York</span>
+            </div>
+            <span class="go" aria-hidden="true">-&gt;</span>
+          </a>
+        </li>
+      </ol>
+    </section>
+
+    <div class="ad-slot ad-banner">
+      <span class="ad-label" data-i18n="ad.label">Advertisement</span>
+      <div class="ad-box" aria-hidden="true"></div>
+    </div>
+
+    <section class="section" aria-labelledby="facts-heading">
+      <h2 id="facts-heading" data-i18n="home.factsTitle">Why the tools stay on your device</h2>
+      <div class="facts">
+        <p data-i18n="home.fact1">No account and no sign-up. Open a page and start calculating.</p>
+        <p data-i18n="home.fact2">No server receives your numbers. The math runs in your browser.</p>
+        <p data-i18n="home.fact3">History and preferences live in local storage on this device only, capped at the last 5 calculations.</p>
+        <p data-i18n="home.fact4">The formulas are published and testable in the open source repository, so you can verify any result by hand.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="donate-heading">
+      <div class="panel donate-panel">
+        <h2 id="donate-heading" data-i18n="donate.title">Keep TradeCalc Open free</h2>
+        <p class="section-lead" data-i18n="donate.desc">Every calculator runs on your device and costs nothing. If it saves you from one badly sized trade, a small tip keeps the project alive.</p>
+        <a class="btn btn-primary" href="https://sociabuzz.com/afliandraa/tribe" target="_blank" rel="noopener" data-i18n="donate.btn">Donate via Sociabuzz</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <span class="footer-brand">TradeCalc Open</span>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="index.html" data-i18n="footer.home">Home</a>
+          <a href="legal/privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a>
+          <a href="legal/terms-of-service.html" data-i18n="footer.terms">Terms of Service</a>
+          <a href="legal/risk-disclaimer.html" data-i18n="footer.disclaimer">Risk Disclaimer</a>
+          <a class="donate-link" href="https://sociabuzz.com/afliandraa/tribe" target="_blank" rel="noopener" data-i18n="footer.donate">Support this project</a>
+        </nav>
+      </div>
+      <p class="footer-note" data-i18n="footer.note">Open source, 100% client-side. No account, no server, no tracking of your inputs.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/state-manager.js"></script>
+  <script src="assets/js/sessions-clock.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

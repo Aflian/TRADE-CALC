@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="about.doctitle">About: TradeCalc Open</title>
+  <meta name="description" content="About TradeCalc Open: a free, open-source, 100% client-side trading risk calculator suite with no backend, no database and no tracking." data-i18n-content="about.metaDesc">
+  <meta name="theme-color" content="#060a14">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="about">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-time">
+        <span><span data-i18n="top.localTime">Local time</span> <strong data-tco-clock>--:--:--</strong></span>
+        <span><span data-i18n="top.utcTime">UTC time</span> <strong data-tco-utc>--:--:-- UTC</strong></span>
+      </div>
+      <div class="sessions">
+        <span class="session-chip" data-session="sydney"><span class="dot"></span><span data-i18n="session.sydney">Sydney</span></span>
+        <span class="session-chip" data-session="tokyo"><span class="dot"></span><span data-i18n="session.tokyo">Tokyo</span></span>
+        <span class="session-chip" data-session="london"><span class="dot"></span><span data-i18n="session.london">London</span></span>
+        <span class="session-chip" data-session="newyork"><span class="dot"></span><span data-i18n="session.newyork">New York</span></span>
+      </div>
+    </div>
+  </div>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="index.html">TradeCalc<span>Open</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="tools/xauusd-forex-lot-calculator.html" data-i18n="nav.position">Position Size</a>
+        <a href="tools/crypto-liquidation-calculator.html" data-i18n="nav.liquidation">Liquidation</a>
+        <a href="tools/risk-reward-simulator.html" data-i18n="nav.rr">R:R Simulator</a>
+        <a href="tools/forex-session-clock.html" data-i18n="nav.sessions">Session Clock</a>
+        <a href="about.html" aria-current="page" data-i18n="nav.about">About</a>
+      </nav>
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Ganti bahasa ke Indonesia">ID</button>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="page-head">
+      <h1 data-i18n="about.h1">About TradeCalc Open</h1>
+    </div>
+
+    <div class="layout">
+      <div class="main-col">
+        <article class="article">
+          <p data-i18n="about.p1">TradeCalc Open is a set of four trading risk calculators that run entirely in your browser. There is no backend, no database and no account system, so nothing you type is transmitted or stored anywhere except this device.</p>
+          <p data-i18n="about.p2">The project started from a simple observation: most sizing mistakes are not analysis mistakes, they are arithmetic mistakes. A trader can be right about direction and still lose the account by trading 3 lots where 0.3 was correct. These calculators exist to remove that class of error.</p>
+          <p data-i18n="about.p3">Everything is static HTML, CSS and vanilla JavaScript. The math lives in one small module of pure functions, the same module published in the open source repository. There are no trackers, no external APIs and no paid data feeds.</p>
+          <p data-i18n="about.p4">The interface is bilingual by design: English and Indonesian, switchable from any page, with the choice remembered on this device. If a term in your language sounds wrong, the translation files accept pull requests.</p>
+          <h2 data-i18n="about.h2">What the project believes</h2>
+          <ul class="principles">
+            <li data-i18n="about.li1">Risk first. Every tool starts from the money you can afford to lose, not from the profit you hope to make.</li>
+            <li data-i18n="about.li2">No accounts. A calculator that asks you to register has turned a utility into a funnel.</li>
+            <li data-i18n="about.li3">No magic numbers. Preset pip values are approximations, the interface says so, and you can override them with your broker contract.</li>
+            <li data-i18n="about.li4">Free to use, free to fork. The code and the formulas are open source.</li>
+          </ul>
+        </article>
+      </div>
+
+      <aside class="side">
+        <div class="side-panel donate-panel">
+          <h2 data-i18n="donate.title">Keep TradeCalc Open free</h2>
+          <p data-i18n="donate.desc">Every calculator runs on your device and costs nothing. If it saves you from one badly sized trade, a small tip keeps the project alive.</p>
+          <a class="btn btn-primary" href="https://sociabuzz.com/afliandraa/tribe" target="_blank" rel="noopener" data-i18n="donate.btn">Donate via Sociabuzz</a>
+        </div>
+        <div class="ad-slot ad-side">
+          <span class="ad-label" data-i18n="ad.label">Advertisement</span>
+          <div class="ad-box" aria-hidden="true"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <span class="footer-brand">TradeCalc Open</span>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="index.html" data-i18n="footer.home">Home</a>
+          <a href="legal/privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a>
+          <a href="legal/terms-of-service.html" data-i18n="footer.terms">Terms of Service</a>
+          <a href="legal/risk-disclaimer.html" data-i18n="footer.disclaimer">Risk Disclaimer</a>
+          <a class="donate-link" href="https://sociabuzz.com/afliandraa/tribe" target="_blank" rel="noopener" data-i18n="footer.donate">Support this project</a>
+        </nav>
+      </div>
+      <p class="footer-note" data-i18n="footer.note">Open source, 100% client-side. No account, no server, no tracking of your inputs.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/state-manager.js"></script>
+  <script src="assets/js/sessions-clock.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

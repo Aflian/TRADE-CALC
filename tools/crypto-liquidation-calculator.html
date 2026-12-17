@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="liquidation.doctitle">Crypto Liquidation Price Calculator (Isolated Margin): TradeCalc Open</title>
+  <meta name="description" content="Estimate the isolated-margin liquidation price, notional size, position quantity and ROE of a leveraged crypto perpetual trade, from 1x up to 125x." data-i18n-content="liquidation.metaDesc">
+  <meta name="theme-color" content="#060a14">
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is the liquidation price calculated in isolated margin?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For a long: entry x (1 - 1/leverage + MMR). For a short: entry x (1 + 1/leverage - MMR). MMR is the maintenance margin rate. At 10x and 0.5% MMR, a 60,000 long liquidates near 54,300 and a short near 65,700."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What maintenance margin rate should I enter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A typical tier-1 rate is 0.5%. Larger notional positions climb into higher tiers, sometimes 1% to 5% or more. Use the tier that matches your position size on your exchange, found in its margin liquidation table."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does leverage change my profit potential?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Leverage multiplies both directions on your margin. The same 5% adverse move costs 50% of margin at 10x and 250% at 50x, which means liquidation before the move completes. Higher leverage buys smaller margin, not better odds."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is the liquidation price different on my exchange?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Exchanges add funding fees, tiered maintenance rates, insurance fund rules and price buffer adjustments that this simplified model does not include. Treat the result as an estimate and check the platform liquidation price for the exact level."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is ROE in this calculator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Return on equity: the percentage gain or loss measured against your margin, not against the notional. It equals the price move between entry and target, times the leverage, in the direction of the trade."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TradeCalc Open Crypto Liquidation Calculator",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any modern web browser",
+    "url": "https://tradecalc-open.example/tools/crypto-liquidation-calculator.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body data-page="liquidation">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-time">
+        <span><span data-i18n="top.localTime">Local time</span> <strong data-tco-clock>--:--:--</strong></span>
+        <span><span data-i18n="top.utcTime">UTC time</span> <strong data-tco-utc>--:--:-- UTC</strong></span>
+      </div>
+      <div class="sessions">
+        <span class="session-chip" data-session="sydney"><span class="dot"></span><span data-i18n="session.sydney">Sydney</span></span>
+        <span class="session-chip" data-session="tokyo"><span class="dot"></span><span data-i18n="session.tokyo">Tokyo</span></span>
+        <span class="session-chip" data-session="london"><span class="dot"></span><span data-i18n="session.london">London</span></span>
+        <span class="session-chip" data-session="newyork"><span class="dot"></span><span data-i18n="session.newyork">New York</span></span>
+      </div>
+    </div>
+  </div>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="../index.html">TradeCalc<span>Open</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html" data-i18n="nav.home">Home</a>
+        <a href="xauusd-forex-lot-calculator.html" data-i18n="nav.position">Position Size</a>
+        <a href="crypto-liquidation-calculator.html" aria-current="page" data-i18n="nav.liquidation">Liquidation</a>
+        <a href="risk-reward-simulator.html" data-i18n="nav.rr">R:R Simulator</a>
+        <a href="forex-session-clock.html" data-i18n="nav.sessions">Session Clock</a>
+        <a href="../about.html" data-i18n="nav.about">About</a>
+      </nav>
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Ganti bahasa ke Indonesia">ID</button>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="page-head">
+      <h1 data-i18n="liquidation.h1">Crypto liquidation calculator</h1>
+      <p data-i18n="liquidation.sub">Estimate where an isolated-margin perpetual position is liquidated, how far that price is from entry, and your return on equity at a target exit.</p>
+    </div>
+
+    <div class="layout">
+      <div class="main-col">
+        <section class="panel" aria-label="Calculator">
+          <form id="liquidation-form" novalidate>
+            <div class="fields">
+              <div class="field full">
+                <label for="liq-instrument" data-i18n="liquidation.instrument">Crypto pair</label>
+                <select id="liq-instrument" name="instrument"></select>
+                <p class="hint" data-i18n="liquidation.instrumentHint">Picking a pair fills a starter entry price. Replace it with the live mark price before calculating.</p>
+              </div>
+              <div class="field full">
+                <label id="dir-label" data-i18n="common.direction">Direction</label>
+                <div class="seg" role="group" aria-labelledby="dir-label">
+                  <button type="button" class="is-active" data-dir="long" aria-pressed="true" data-i18n="common.long">Long</button>
+                  <button type="button" data-dir="short" aria-pressed="false" data-i18n="common.short">Short</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="liq-entry" data-i18n="liquidation.entry">Entry price (USDT)</label>
+                <input id="liq-entry" type="number" inputmode="decimal" min="0" step="any" value="60000">
+              </div>
+              <div class="field">
+                <label for="liq-margin" data-i18n="liquidation.margin">Margin (USDT or USDC)</label>
+                <input id="liq-margin" type="number" inputmode="decimal" min="0" step="any" value="1000">
+              </div>
+              <div class="field">
+                <label for="liq-leverage" data-i18n="liquidation.leverage">Leverage (x)</label>
+                <input id="liq-leverage" type="number" inputmode="decimal" min="1" max="125" step="1" value="10">
+              </div>
+              <div class="field">
+                <label for="liq-mmr" data-i18n="liquidation.mmr">Maintenance margin rate (%)</label>
+                <input id="liq-mmr" type="number" inputmode="decimal" min="0" max="99" step="0.1" value="0.5">
+                <p class="hint" data-i18n="liquidation.mmrHint">Typical tier-1 rate is 0.5%. Check the margin tier table of your exchange.</p>
+              </div>
+              <div class="field full">
+                <label for="liq-target" data-i18n="liquidation.target">Target exit price (optional, for ROE)</label>
+                <input id="liq-target" type="number" inputmode="decimal" min="0" step="any">
+              </div>
+            </div>
+            <div class="presets" role="group" aria-label="Leverage presets" data-i18n-aria="liquidation.levPresets">
+              <button class="preset" type="button" data-lev-preset="5">5x</button>
+              <button class="preset" type="button" data-lev-preset="10">10x</button>
+              <button class="preset" type="button" data-lev-preset="20">20x</button>
+              <button class="preset" type="button" data-lev-preset="50">50x</button>
+              <button class="preset" type="button" data-lev-preset="100">100x</button>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" type="submit" data-i18n="common.calculate">Calculate</button>
+              <button class="btn btn-ghost" type="button" id="liq-reset" data-i18n="common.reset">Reset</button>
+            </div>
+          </form>
+
+          <div class="results" aria-live="polite">
+            <div class="result-hero is-risk">
+              <span class="label" data-i18n="liquidation.liqPrice">Estimated liquidation price</span>
+              <span class="value" id="liq-price">54,300.00</span>
+            </div>
+            <div class="result-grid">
+              <div class="metric">
+                <span class="label" data-i18n="liquidation.notional">Position notional</span>
+                <span class="value" id="liq-notional">10,000.00</span>
+              </div>
+              <div class="metric">
+                <span class="label" data-i18n="liquidation.quantity">Position size (units)</span>
+                <span class="value" id="liq-qty">0.166667</span>
+              </div>
+              <div class="metric">
+                <span class="label" data-i18n="liquidation.distance">Distance to liquidation</span>
+                <span class="value" id="liq-distance">9.50%</span>
+              </div>
+              <div class="metric">
+                <span class="label" data-i18n="liquidation.roe">ROE at target</span>
+                <span class="value" id="liq-roe">-</span>
+              </div>
+            </div>
+          </div>
+          <p id="liq-status" class="status-msg" role="status"></p>
+          <div class="copy-row">
+            <button class="btn btn-ghost" type="button" id="liq-copy" data-i18n="common.copy">Copy summary</button>
+            <button class="btn btn-ghost" type="button" id="liq-share" data-i18n="common.share">Copy share link</button>
+            <span class="status-msg" id="liq-copy-status" role="status"></span>
+            <span class="status-msg" id="liq-share-status" role="status"></span>
+          </div>
+        </section>
+
+        <div class="ad-slot ad-banner">
+          <span class="ad-label" data-i18n="ad.label">Advertisement</span>
+          <div class="ad-box" aria-hidden="true"></div>
+        </div>
+
+        <article class="article">
+          <h2 data-i18n="liquidation.articleTitle">Liquidation, margin and the 1x to 125x range</h2>
+          <h3 data-i18n="liquidation.a1h">What actually triggers a liquidation</h3>
+          <p data-i18n="liquidation.a1p1">A liquidation is not a fee or a penalty, it is the exchange closing your position because the margin left no longer covers the maintenance requirement. In the isolated-margin model, your position has exactly the margin you gave it and nothing else. When the unrealized loss eats that margin down to the maintenance margin rate, the engine force-closes the position at the best available price and your margin is gone.</p>
+          <div class="formula">
+            <span class="formula-label" data-i18n="liquidation.formulaLabel">Formula (isolated margin)</span>
+            <code>Long:  Entry × (1 - 1/Leverage + MMR)
+Short: Entry × (1 + 1/Leverage - MMR)</code>
+          </div>
+          <p data-i18n="liquidation.a1p2">For a long, the estimate is entry times (1 minus 1 divided by leverage, plus the maintenance margin rate). For a short, the signs flip: entry times (1 plus 1 divided by leverage, minus the rate). At 10x with a 0.5% rate, a long entered at 60,000 is estimated to liquidate near 54,300, about 9.5% below entry, while a short liquidates near 65,700. The distance is roughly your margin divided by the position notional, adjusted by the maintenance rate.</p>
+          <p data-i18n="liquidation.a1p3">The word isolated matters. In cross margin, your whole account balance backs every position, so a single losing trade can draw down margin you meant for other trades and liquidation prices shift as the balance moves. Isolated margin walls each position off with its own collateral: the worst case is losing that margin, and the liquidation price for that position can be calculated before you enter. On an exchange with tiered margin, the isolated wall also protects the rest of the account from a gap through your stop. If you are still learning how leverage behaves, isolated is the safer classroom.</p>
+          <h3 data-i18n="liquidation.a2h">Leverage changes the distance, not the risk unit</h3>
+          <p data-i18n="liquidation.a2p1">The leverage you choose sets how much margin backs each dollar of notional. 500 USDT at 10x controls a 5,000 position; the same 500 at 50x controls 25,000. The liquidation distance shrinks in the same proportion, from about 9.5% at 10x to about 1.5% at 50x. Leverage does not make a trade more likely to profit; it makes the price window for being right narrower.</p>
+          <p data-i18n="liquidation.a2p2">This is why professionals often do the opposite of what beginners expect: they use lower leverage and larger stop distances, so that ordinary volatility never reaches the liquidation level. A position liquidated at 9.5% adverse movement can survive a normal pullback. One liquidated at 1.5% can be taken out by noise, with the price free to recover the second after the engine has closed you.</p>
+          <p data-i18n="liquidation.a2p3">Margin mode and position size work together. With 500 USDT of margin, moving from 10x to 20x doubles the notional and halves the percentage distance to liquidation. Traders who want the same notional with less liquidation risk do the reverse: they post more margin at the same leverage, which pushes the liquidation price further away without changing the size of the bet. The calculator makes that trade-off visible because notional and distance are shown side by side.</p>
+          <h3 data-i18n="liquidation.a3h">Read the results as a margin map</h3>
+          <p data-i18n="liquidation.a3p1">The calculator returns four numbers that belong together. The notional is what the market sees: position quantity times entry price. The liquidation price is the line your exchange will act on. The distance is how far price must travel against you for that line to be reached. The return on equity is what you make or lose at your target, measured on margin, which is why 100% ROE on 10x leverage is only a 10% price move.</p>
+          <p data-i18n="liquidation.a3p2">Use the maintenance margin field honestly. Exchanges use tiered rates that rise with position size, and a large position can sit in a 1% or 2% tier where this simplified model underestimates the danger. When the estimate and the exchange margin bracket disagree, trust the bracket and size down.</p>
+          <p data-i18n="liquidation.a3p3">One more habit: check the liquidation price before adding to a position, not after. Averaging into a loser moves the liquidation price closer to the market even though the margin grows, because the extra size carries the same leverage. If the new estimate sits inside the day's normal range, the add is not a plan, it is a countdown. Write the liquidation price next to the stop loss before every entry; when the two are close together, the leverage is too high for the idea.</p>
+        </article>
+
+        <section class="faq" aria-labelledby="faq-heading">
+          <h2 id="faq-heading" data-i18n="faq.heading">Frequently Asked Questions</h2>
+          <details>
+            <summary data-i18n="liquidation.faqQ1">How is the liquidation price calculated in isolated margin?</summary>
+            <p data-i18n="liquidation.faqA1">For a long: entry x (1 - 1/leverage + MMR). For a short: entry x (1 + 1/leverage - MMR). MMR is the maintenance margin rate. At 10x and 0.5% MMR, a 60,000 long liquidates near 54,300 and a short near 65,700.</p>
+          </details>
+          <details>
+            <summary data-i18n="liquidation.faqQ2">What maintenance margin rate should I enter?</summary>
+            <p data-i18n="liquidation.faqA2">A typical tier-1 rate is 0.5%. Larger notional positions climb into higher tiers, sometimes 1% to 5% or more. Use the tier that matches your position size on your exchange, found in its margin liquidation table.</p>
+          </details>
+          <details>
+            <summary data-i18n="liquidation.faqQ3">Does leverage change my profit potential?</summary>
+            <p data-i18n="liquidation.faqA3">Leverage multiplies both directions on your margin. The same 5% adverse move costs 50% of margin at 10x and 250% at 50x, which means liquidation before the move completes. Higher leverage buys smaller margin, not better odds.</p>
+          </details>
+          <details>
+            <summary data-i18n="liquidation.faqQ4">Why is the liquidation price different on my exchange?</summary>
+            <p data-i18n="liquidation.faqA4">Exchanges add funding fees, tiered maintenance rates, insurance fund rules and price buffer adjustments that this simplified model does not include. Treat the result as an estimate and check the platform liquidation price for the exact level.</p>
+          </details>
+          <details>
+            <summary data-i18n="liquidation.faqQ5">What is ROE in this calculator?</summary>
+            <p data-i18n="liquidation.faqA5">Return on equity: the percentage gain or loss measured against your margin, not against the notional. It equals the price move between entry and target, times the leverage, in the direction of the trade.</p>
+          </details>
+        </section>
+      </div>
+
+      <aside class="side">
+        <div class="side-panel">
+          <h2 data-i18n="home.toolsTitle">The calculators</h2>
+          <ul class="tool-links">
+            <li><a href="xauusd-forex-lot-calculator.html"><span data-i18n="home.t1name">Position size calculator</span><span aria-hidden="true">-&gt;</span></a></li>
+            <li><a href="risk-reward-simulator.html"><span data-i18n="home.t3name">Risk-to-reward simulator</span><span aria-hidden="true">-&gt;</span></a></li>
+            <li><a href="forex-session-clock.html"><span data-i18n="home.t4name">Market session clock</span><span aria-hidden="true">-&gt;</span></a></li>
+          </ul>
+        </div>
+        <div class="ad-slot ad-side">
+          <span class="ad-label" data-i18n="ad.label">Advertisement</span>
+          <div class="ad-box" aria-hidden="true"></div>
+        </div>
+        <div class="side-panel donate-panel">
+          <h2 data-i18n="donate.title">Keep TradeCalc Open free</h2>
+          <p data-i18n="donate.desc">Every calculator runs on your device and costs nothing. If it saves you from one badly sized trade, a small tip keeps the project alive.</p>
+          <a class="btn btn-primary" href="https://sociabuzz.com/afliandraa/tribe" target="_blank" rel="noopener" data-i18n="donate.btn">Donate via Sociabuzz</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <span class="footer-brand">TradeCalc Open</span>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="../index.html" data-i18n="footer.home">Home</a>
+          <a href="../legal/privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a>
+          <a href="../legal/terms-of-service.html" data-i18n="footer.terms">Terms of Service</a>
+          <a href="../legal/risk-disclaimer.html" data-i18n="footer.disclaimer">Risk Disclaimer</a>
+          <a class="donate-link" href="https://sociabuzz.com/afliandraa/tribe" target="_blank" rel="noopener" data-i18n="footer.donate">Support this project</a>
+        </nav>
+      </div>
+      <p class="footer-note" data-i18n="footer.note">Open source, 100% client-side. No account, no server, no tracking of your inputs.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/state-manager.js"></script>
+  <script src="../assets/js/core-math.js"></script>
+  <script src="../assets/js/sessions-clock.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>
