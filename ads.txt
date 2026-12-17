@@ -1,2 +1,1 @@
-# Replace with your authorized ad network entry, e.g.:
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-6413723786047312, DIRECT, f08c47fec0942fa0
