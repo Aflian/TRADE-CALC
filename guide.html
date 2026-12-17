@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="guide.doctitle">User Guide: How to Use TradeCalc Open</title>
+  <meta name="description" content="Step-by-step guide to the TradeCalc Open position size, liquidation, risk-to-reward and market session calculators, plus tips on reading the results." data-i18n-content="guide.metaDesc">
+  <meta name="theme-color" content="#060a14">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6413723786047312"
+     crossorigin="anonymous"></script>
+</head>
+<body data-page="guide">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-time">
+        <span><span data-i18n="top.localTime">Local time</span> <strong data-tco-clock>--:--:--</strong></span>
+        <span><span data-i18n="top.utcTime">UTC time</span> <strong data-tco-utc>--:--:-- UTC</strong></span>
+      </div>
+      <div class="sessions">
+        <span class="session-chip" data-session="sydney"><span class="dot"></span><span data-i18n="session.sydney">Sydney</span></span>
+        <span class="session-chip" data-session="tokyo"><span class="dot"></span><span data-i18n="session.tokyo">Tokyo</span></span>
+        <span class="session-chip" data-session="london"><span class="dot"></span><span data-i18n="session.london">London</span></span>
+        <span class="session-chip" data-session="newyork"><span class="dot"></span><span data-i18n="session.newyork">New York</span></span>
+      </div>
+    </div>
+  </div>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="index.html">TradeCalc<span>Open</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="tools/xauusd-forex-lot-calculator.html" data-i18n="nav.position">Position Size</a>
+        <a href="tools/crypto-liquidation-calculator.html" data-i18n="nav.liquidation">Liquidation</a>
+        <a href="tools/risk-reward-simulator.html" data-i18n="nav.rr">R:R Simulator</a>
+        <a href="tools/forex-session-clock.html" data-i18n="nav.sessions">Session Clock</a>
+        <a href="guide.html" aria-current="page" data-i18n="nav.guide">Guide</a>
+        <a href="about.html" data-i18n="nav.about">About</a>
+      </nav>
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Ganti bahasa ke Indonesia">ID</button>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="page-head">
+      <h1 data-i18n="guide.h1">How to use TradeCalc Open</h1>
+      <p data-i18n="guide.sub">A short guide to every calculator on the site: what to type in, how to read the numbers, and the mistakes each tool is built to prevent.</p>
+    </div>
+
+    <div class="layout">
+      <div class="main-col">
+        <article class="article">
+          <h2 data-i18n="guide.quickH">Quick start</h2>
+          <p data-i18n="guide.quickP">Every tool works the same way: pick the calculator from the menu, fill in your numbers, and read the result. Nothing is sent to a server, so the values stay on this device. Follow these three steps on any page:</p>
+          <ol>
+            <li data-i18n="guide.quickLi1">Open the calculator you need from the top menu: Position Size, Liquidation, R:R Simulator or Session Clock.</li>
+            <li data-i18n="guide.quickLi2">Enter your account figures. Results update as you type, and the Calculate button forces a fresh read if you prefer.</li>
+            <li data-i18n="guide.quickLi3">Use Copy summary for your trading journal, or Copy share link to save the exact setup as a URL you can bookmark.</li>
+          </ol>
+
+          <h3 data-i18n="guide.posH">Position size calculator</h3>
+          <p data-i18n="guide.posP1">This tool answers one question: how many lots should I trade so that a stop-out costs a fixed percentage of my account? Choose the instrument (27 pairs across metals, forex, indices, crypto and energy), enter your balance, risk percent, stop distance in pips or points, and the pip value per standard lot.</p>
+          <p data-i18n="guide.posP2">The standard formula is shown under the result: lots = (balance x risk% / 100) / (stop loss in pips x pip value per lot). The output is given as standard, mini and micro lots, plus the money at risk. If your account currency is IDR, enter the USD/IDR rate so the pip value is converted before the calculation.</p>
+          <ul>
+            <li data-i18n="guide.posLi1">Pip value is pre-filled from the instrument list as an approximation. Replace it with the figure from your broker contract if they differ.</li>
+            <li data-i18n="guide.posLi2">For indices and gold, a "pip" is the point value the instrument list defines. Check the hint under the field before sizing.</li>
+            <li data-i18n="guide.posLi3">Keep risk per trade small, typically 0.5% to 2%, so a losing streak does not end the account.</li>
+          </ul>
+
+          <h3 data-i18n="guide.liqH">Crypto liquidation calculator</h3>
+          <p data-i18n="guide.liqP1">Use this page before opening a leveraged futures position. Pick the pair, direction (long or short), entry price, margin, leverage and maintenance margin rate (MMR). The calculator returns the approximate isolated-margin liquidation price, position notional, quantity, distance to liquidation and ROE at your target.</p>
+          <p data-i18n="guide.liqP2">The formula is the standard isolated-margin model: long liquidation = price x (1 - 1/leverage + MMR), short liquidation = price x (1 + 1/leverage - MMR). Higher leverage moves the liquidation price closer to entry, which is the whole point of checking it first. Cross-margin accounts and exchange-specific tiers can differ, so treat the result as a planning estimate.</p>
+          <ul>
+            <li data-i18n="guide.liqLi1">Enter the MMR from your exchange's fee schedule for that pair; 0.5% is a common starting value.</li>
+            <li data-i18n="guide.liqLi2">Compare the liquidation distance with the volatility you expect. If a normal wick can reach it, reduce leverage.</li>
+            <li data-i18n="guide.liqLi3">ROE is shown at the target price you enter, so you can see the reward before committing margin.</li>
+          </ul>
+
+          <h3 data-i18n="guide.rrH">Risk-to-reward simulator</h3>
+          <p data-i18n="guide.rrP1">The R:R simulator checks whether a setup is worth taking over many trades, not just one. Enter direction, entry, stop loss and take profit to get the reward-to-risk ratio. Then add your honest win rate and risk percent to see the break-even win rate and a 50-trade projection of your balance.</p>
+          <p data-i18n="guide.rrP2">The break-even win rate is 1 / (1 + reward ratio) x 100. At a 1 : 2.50 ratio you need to win 28.57% of trades to break even before costs. If your real win rate sits below that line, the setup loses money however good individual trades look.</p>
+          <ul>
+            <li data-i18n="guide.rrLi1">Use the win rate from your own trade log, ideally at least 50 trades at the same ratio, not a hopeful guess.</li>
+            <li data-i18n="guide.rrLi2">Read the projection as a stress test of the plan, not a forecast; real trades arrive in streaks.</li>
+            <li data-i18n="guide.rrLi3">A higher ratio lowers the required win rate but is harder to hit, because the target sits further away.</li>
+          </ul>
+
+          <h3 data-i18n="guide.sessH">Market session and killzone clock</h3>
+          <p data-i18n="guide.sessP1">The session clock shows which global markets are open right now, converted to your local time. The schedules are fixed UTC hours: Sydney 21:00 to 06:00, Tokyo 00:00 to 09:00, London 07:00 to 16:00, and New York 12:00 to 21:00. The London and New York overlap runs from 12:00 to 16:00 UTC.</p>
+          <p data-i18n="guide.sessP2">The same page marks approximate ICT killzones and automatically closes every session on the weekend. Because the hours are fixed UTC, they do not shift for daylight saving; verify around the changeover dates with your broker.</p>
+          <ul>
+            <li data-i18n="guide.sessLi1">Use the overlap window for the tightest spreads and deepest liquidity on major pairs.</li>
+            <li data-i18n="guide.sessLi2">Treat killzones as a time filter, not a signal.</li>
+            <li data-i18n="guide.sessLi3">Check your own journal: if your best trades cluster in one session, skip the quiet hours.</li>
+          </ul>
+
+          <h3 data-i18n="guide.dataH">Sharing, history and language</h3>
+          <p data-i18n="guide.dataP1">Every calculator can copy your setup as a share link. Parameters in the URL override the values saved on this device, so a shared link always opens the exact setup you sent. Your last five calculations are kept in a history list on the position page.</p>
+          <p data-i18n="guide.dataP2">All preferences, including language, currency and instrument, live only in this browser's local storage. Nothing is uploaded, and clearing site data erases everything. Switch between English and Indonesian at any time with the ID/EN button in the top right.</p>
+
+          <h2 data-i18n="guide.tipsH">Before you trade</h2>
+          <ul>
+            <li data-i18n="guide.tipsLi1">Double-check contract size and pip value with your broker, especially for gold, indices and crypto.</li>
+            <li data-i18n="guide.tipsLi2">Treat every result as an arithmetic estimate, not investment advice or a promise of profit.</li>
+            <li data-i18n="guide.tipsLi3">Size from the money you can afford to lose, then let the risk percentage decide the lots.</li>
+          </ul>
+
+          <div class="faq">
+            <h2 data-i18n="faq.heading">Frequently Asked Questions</h2>
+            <details>
+              <summary data-i18n="guide.faqQ1">Do I need an account to use the calculators?</summary>
+              <p data-i18n="guide.faqA1">No. There is no sign-up, no login and no server. All calculations run in your browser and your inputs never leave the device.</p>
+            </details>
+            <details>
+              <summary data-i18n="guide.faqQ2">Why does my result differ from my broker's calculator?</summary>
+              <p data-i18n="guide.faqA2">The most common causes are a different pip value or contract size, a different stop distance, or a broker charging conversion fees. Override the pip value field with your broker's figure and compare again.</p>
+            </details>
+            <details>
+              <summary data-i18n="guide.faqQ3">Can I use the IDR currency option with any instrument?</summary>
+              <p data-i18n="guide.faqA3">Yes. Select IDR as the account currency and enter the current USD/IDR rate. The pip value is converted from USD to IDR before the lot size is calculated.</p>
+            </details>
+            <details>
+              <summary data-i18n="guide.faqQ4">Is the liquidation price exact?</summary>
+              <p data-i18n="guide.faqA4">It is an isolated-margin estimate using the maintenance margin rate you enter. Exchange tiers, funding fees and cross-margin mode can shift the real number, so use it as a planning guide.</p>
+            </details>
+          </div>
+        </article>
+      </div>
+
+      <aside class="side">
+        <div class="side-panel donate-panel">
+          <h2 data-i18n="donate.title">Keep TradeCalc Open free</h2>
+          <p data-i18n="donate.desc">Every calculator runs on your device and costs nothing. If it saves you from one badly sized trade, a small tip keeps the project alive.</p>
+          <a class="btn btn-primary" href="https://sociabuzz.com/afliandraa/tribe" target="_blank" rel="noopener" data-i18n="donate.btn">Donate via Sociabuzz</a>
+        </div>
+        <div class="ad-slot ad-side">
+          <span class="ad-label" data-i18n="ad.label">Advertisement</span>
+          <div class="ad-box" aria-hidden="true"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <span class="footer-brand">TradeCalc Open</span>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="index.html" data-i18n="footer.home">Home</a>
+          <a href="legal/privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a>
+          <a href="legal/terms-of-service.html" data-i18n="footer.terms">Terms of Service</a>
+          <a href="legal/risk-disclaimer.html" data-i18n="footer.disclaimer">Risk Disclaimer</a>
+          <a class="donate-link" href="https://sociabuzz.com/afliandraa/tribe" target="_blank" rel="noopener" data-i18n="footer.donate">Support this project</a>
+        </nav>
+      </div>
+      <p class="footer-note" data-i18n="footer.note">Open source, 100% client-side. No account, no server, no tracking of your inputs.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/state-manager.js"></script>
+  <script src="assets/js/sessions-clock.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
